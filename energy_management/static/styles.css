@@ -1,0 +1,115 @@
+/* Global styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #333;
+}
+
+.dashboard, .user-management, .alerts-container, .reports-container, .form-container {
+    max-inline-size: 1200px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+/* Dashboard Styles */
+.chart-container {
+    inline-size: 50%;
+    margin: 0 auto;
+}
+
+.key-indicators {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 1.2em;
+}
+
+/* Alerts Section */
+.alert-section ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.alert-section li {
+    background-color: #ffdddd;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 4px;
+    color: #a33;
+}
+
+/* User Management Styles */
+.user-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    margin-block-start: 20px;
+}
+
+.user-table th, .user-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+.user-table th {
+    background-color: #f2f2f2;
+    color: #333;
+}
+
+.add-user-btn {
+    display: block;
+    margin: 0 auto 20px auto;
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.add-user-btn:hover {
+    background-color: #218838;
+}
+
+/* Forms */
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    max-inline-size: 600px;
+    margin: 0 auto;
+}
+
+.form-container form button {
+    padding: 10px;
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.form-container form button:hover {
+    background-color: #218838;
+}
+
+/* Reports Section */
+.reports-container a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.reports-container a:hover {
+    background-color: #0056b3;
+}

@@ -1,0 +1,63 @@
+ScreenManager:
+    AddEmployeeScreen:
+    ScanQRCodeScreen:
+    ViewScannedEmployeesScreen:
+
+<AddEmployeeScreen>:
+    name: 'add_employee'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        TextInput:
+            id: name_input
+            hint_text: 'Nom de l\'employé'
+            multiline: False
+
+        TextInput:
+            id: id_input
+            hint_text: 'ID de l\'employé'
+            multiline: False
+
+        Button:
+            text: 'Enregistrer et générer QR code'
+            on_press: root.generate_qr_code(self)
+
+<ScanQRCodeScreen>:
+    name: 'scan_qr_code'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        TextInput:
+            id: file_path_input
+            hint_text: "Chemin de l'image à scanner"
+            multiline: False
+
+        Button:
+            text: 'Scanner le QR code'
+            on_press: root.scan_qr_code(self)
+
+        Label:
+            id: result_label
+            text: 'Résultat du scan'
+            halign: 'center'
+
+<ViewScannedEmployeesScreen>:
+    name: 'view_scanned_employees'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: 'Liste des employés scannés'
+            halign: 'center'
+            font_size: 24
+
+        Label:
+            id: employee_list
+            text: 'Aucun employé scanné pour le moment.'
+            halign: 'center'

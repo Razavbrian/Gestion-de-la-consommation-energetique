@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Consumption Dashboard</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <h1>Energy Consumption Dashboard</h1>
+
+        <div class="data-section">
+            <div class="chart-container">
+                <canvas id="consumptionChart"></canvas>
+            </div>
+            <div class="key-indicators">
+                <p>Total consumption this month: {{ current_month_consumption }} kWh</p>
+                <p>Consumption last month: {{ last_month_consumption }} kWh</p>
+            </div>
+        </div>
+
+        <div class="alert-section">
+            <h2>Alerts</h2>
+            <ul>
+                {% for alert in alerts %}
+                    <li>{{ alert.alert_message }} - {{ alert.alert_date }}</li>
+                {% empty %}
+                    <li>No alerts available</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('consumptionChart').getContext('2d');
+        const consumptionChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ labels | safe }},
+                datasets: [{
+                    label: 'Energy Consumption (kWh)',
+                    data: {{ data | safe }},
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    inline_size: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

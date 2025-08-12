@@ -1,0 +1,10 @@
+Django
+djangorestframework
+psycopg2
+Pillow
+pyzbar
+qrcode[pil]
+kivy
+requests
+pandas
+zbar

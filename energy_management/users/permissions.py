@@ -1,0 +1,10 @@
+from rest_framework.permissions import BasePermission
+
+class IsAdminUser(BasePermission):
+    def has_permission(self, request, view):
+        return request.user and request.user.role.name == 'Administrateur'
+
+class IsAnalystUser(BasePermission):
+    def has_permission(self, request, view):
+        return request.user and request.user.role.name == 'Analyste'
+
